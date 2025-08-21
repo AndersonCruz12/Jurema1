@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os meus olhos na Jurema</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+  body { min-height:100vh; display:flex; justify-content:center; align-items:center; background: linear-gradient(135deg, #f8cdda, #1d2b64); color:#fff; }
+  .container { display:grid; grid-template-columns: 1fr 1fr; gap:20px; width:90%; max-width:1000px; }
+  .left { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding:40px; border-radius:25px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+  .left h2 { font-family:'Dancing Script', cursive; font-size:2.5rem; margin-bottom:20px; color:#ff6f91; }
+  .left p { font-size:1.1rem; line-height:1.8; }
+  .right { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding:30px; border-radius:25px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.2); }
+  .question { font-size:1.5rem; margin-bottom:20px; min-height:60px; }
+  .buttons { display:flex; justify-content:space-around; margin:20px 0; flex-wrap:wrap; gap:10px; width:100%; }
+  button { padding:10px 20px; border:none; border-radius:25px; cursor:pointer; font-size:1rem; transition:0.3s; box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+  .yes { background:#4CAF50; color:#fff; }
+  .no { background:#f44336; color:#fff; }
+  .yes:hover { background:#45a049; transform:scale(1.05); }
+  .no:hover { background:#e53935; transform:scale(1.05); }
+  .next { background:#2196F3; color:#fff; display:none; margin-top:10px; }
+  .next:hover { background:#1976d2; transform:scale(1.05); }
+  .message { font-size:1.2rem; min-height:60px; margin-bottom:10px; }
+  .final-message { display:none; font-size:1.2rem; line-height:1.8; white-space:pre-line; text-align:left; max-height:400px; overflow-y:auto; }
+  @keyframes typewriter { from { width:0 } to { width:100% } }
+  @keyframes blink { 50% { border-color:transparent; } }
+  @media(max-width:900px){ .container{grid-template-columns:1fr; } .left,.right{width:100%;} }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- LADO ESQUERDO -->
+  <div class="left">
+    <h2>Sobre Ela 💖</h2>
+    <p>
+     Ela é linda, mas não como aquelas meninas das revistas. Ela é linda pela forma como pensa, pelo brilho em seus olhos quando fala sobre algo que ama. Ela é linda pela capacidade de fazer outras pessoas sorrirem, mesmo quando se sente triste. Não, ela não é bonita por algo tão temporário quanto aparência. Ela é linda… bem no fundo da sua alma, ela é linda em essência, agora, neste momento, exatamente como é. Sobre você, é extamente isso que eu sei que tu és, sua manhosa. 🌹
+    </p>
+  </div>
+
+  <!-- LADO DIREITO -->
+  <div class="right">
+    <div class="question" id="question"></div>
+    <div class="buttons">
+      <button class="yes" onclick="answer('sim')">Sim</button>
+      <button class="no" onclick="answer('nao')">Não</button>
+    </div>
+    <div class="message" id="message"></div>
+    <button class="next" id="nextBtn" onclick="nextQuestion()">Seguir ➡️</button>
+    <div class="final-message" id="finalMessage"></div>
+    <button class="next" id="restartBtn" onclick="restart()">🔄 Recomeçar</button>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    "Se eu fosse a resposta de uma oração que você fez a Deus, você reconheceria?",
+
+    "Quando conversas comigo, tu sentes paz e leveza dentro de ti?",
+
+    "Você sente que pode confiar em mim de verdade?",
+
+    "Já comeu escondido pra ninguém pedir?",
+
+    "Você acha que, se seus pais estivessem juntos, você seria diferente hoje?",
+
+    "Você acredita que o seu futuro pode ser muito maior do que o seu passado?",
+
+    "Você sente medo de entregar seu coração por completo?",
+
+    "Você se sente segura consigo mesma?",
+
+    "Você sente medo do futuro, mesmo confiando em Deus",
+
+    "Foi dificil chegar até aqui?"
+  ];
+
+  const messages = {
+    sim: [
+      "Deus não une pessoas, une propósitos. Se eu sou a resposta da tua oração, talvez seja porque um dia tu foste a minha. E está tudo bem sorrir quando o céu nos devolve aquilo que pedimos de joelhos dobrados. Reconhecer-me como resposta não é acaso, é destino: E bom demais ser a resposta da tua oração.😌❤️",
+
+      "Eu só espero deixar o teu dia mais leve, mesmo que seja apenas para dizer: 'Está tudo bem'. Quero que encontres em mim um pouco de tranquilidade, para que não carregues tudo sozinha. O mundo já pesa demais… deixa que eu torne as coisas um pouco mais leves para ti.",
+
+      "Não vou fingir perfeição contigo, porque eu não sou perfeito. Também não vou te encher de promessas, mas te garanto: serei um lugar seguro para ti. Sei que confiar é como entregar um pedaço do coração — e eu vou cuidar do teu como se fosse meu. Porque, no fim, vale a pena.😊 ",
+
+      "Não te conheci assim Jujú, mas entendo eu faço isso até hoje aqui em casa.😂",
+
+      "Diferente? Não… você é uma mulher forte o suficiente para ter enfrentado tudo isso, e eu admiro demais isso em você. Mesmo que a vida familiar tenha tomado outro rumo, isso não diminui quem você é. Pelo contrário, só revela ainda mais a força que você carrega.Eu admiro Você Jurema. 💖",
+
+      "E eu acredito junto contigo. Teu passado pode ter marcas, mas o teu futuro tem asas. O que está por vir é maior do que tudo que já ficou para trás, e eu vou estar aqui para te lembrar disso sempre que esquecer.❤️",
+
+      "É normal ter medo… mas pensa: e se der certo? E se cada medo se transformar em um amor tranquilo, sem feridas, paciente e bonito?",
+
+      "E eu admiro isso em ti. Uma mulher segura de si mesma carrega uma beleza que vai além do que se pode ver — é força, é calma e é luz.💎",
+
+      "É humano sentir medo… mas lembra do que Provérbios 31 diz sobre a mulher virtuosa: ela se reveste de força e dignidade, e sorri diante do futuro. É isso que vejo em ti, mesmo quando o coração vacila.💫",
+
+      "Ainda bem que não foi, agora vamos para o texto, o nome é 'Isso não é um poema' espero que esse texto te faça sorrir e te faça ficar sem palavras, fiz a alguns meses, mas nunca tive a opurtinidade de mandar em alguém, então espero que você seja a primira e a unica a ler ele."
+    ],
+    nao: [
+      "Se não sou tua resposta, ainda assim celebro: porque até os ‘nãos’ de Deus carregam beleza, e neles Ele esconde caminhos maiores que nós.🩷",
+
+      "Está tudo bem se eu não te trago paz agora. Nem sempre somos abrigo, às vezes somos apenas passagem. E mesmo assim, fico grato por cruzar o teu caminho, porque até um encontro breve pode deixar marcas bonitas.",
+
+      "Está tudo bem se ainda não consegues confiar em mim. A confiança não nasce pronta, ela se constrói com o tempo, com pequenos gestos e verdades. Eu só quero te mostrar, pouco a pouco, que vale a pena. 🌹",
+
+      "Deverias, é bem fixe não ter que dar em alguém algo que estás a comer, melhor ainda se a pessoa não ver.😅",
+
+      "Então eu admiro ainda mais a forma como você aceita a sua própria história. O que você é hoje é precioso, porque nasceu exatamente do caminho que viveu. E eu gosto de você assim, do jeito que é✨",
+
+      "Então deixa eu te dizer uma coisa: o teu passado não define os teus limites, ele apenas provou a tua força. Dentro de ti existe muito mais do que já viveste, e eu acredito que o teu futuro ainda vai brilhar de um jeito que talvez tu mesma nem imagines.",
+
+      "Que lindo isso… porque se não há medo, sobra espaço para acreditar. E acreditar já é meio caminho para que o amor seja leve, paciente e verdadeiro.",
+
+      "Não tem problema… ninguém é seguro o tempo todo. Mas mesmo na tua vulnerabilidade, eu ainda vejo força. Porque reconhecer a insegurança já é, de alguma forma, um ato de coragem",
+
+      "É humano sentir medo… mas lembra do que Provérbios 31 diz sobre a mulher virtuosa: ela se reveste de força e dignidade, e sorri diante do futuro. É isso que vejo em ti, mesmo quando o coração vacila.",
+
+      "Ainda bem que não foi dificil, 'Isso não é um poema' que te faça sorrir hoje."
+
+    ]
+  };
+
+  const finalText = `Sabe, isso aqui nem é um poema.
+É só aquele texto simples, meio sem jeito, que talvez tu nem estavas à espera.
+Mas que talvez faça falta.
+Como um “bom dia” atrasado, que, se tivesse chegado mais cedo, teria feito toda a diferença.
+É como aquele “chega bem” que podia ter durado mais.
+Ou aquele “eu te amo” que não vem em voz alta, mas que se revela em gestos, olhares, cuidados e silêncios cheios de intenção.
+
+Tu és a parte mais estranha e bonita do meu dia.
+Aquela parte que eu não entendo de primeira, mas que sempre espero.
+Tu és diferente, e talvez seja por isso que mudaste tudo em mim.
+Eu, que sou de músicas agitadas, encontrei em ti o som que acalma a alma.
+Eu, que gosto do barulho do mundo, vi beleza no silêncio do teu quarto.
+Eu, que me estresso com facilidade, aprendi a rir contigo das coisas mais improváveis da vida.
+
+Tu és o meu completo oposto…
+E ainda assim, és o meu encaixe perfeito.
+
+Eu dizia que queria alguém parecido comigo, mas então chegou você, com tua leveza, tua maneira única de bagunçar tudo e, ainda assim, saber arrumar com um sorriso.
+E hoje… eu não quero mais alguém igual a mim.
+Eu quero você, exatamente como é.
+E se fores mudando com o tempo — que seja.
+Porque cada nova versão tua me dá novos motivos pra me apaixonar, pra te conquistar de novo e de novo, todos os dias.
+
+Tu és o meu amor em forma de caos bonito.
+Tu és música leve e, ao mesmo tempo, a batida que faz meu coração acelerar.
+Tu és minha escolha.
+A mulher que eu amo, admiro e celebro — mesmo nos dias em que pareço longe, distraído ou sem palavras.
+
+E olha, eu não trouxe presente nenhum hoje.
+Mas eu quero te dar o que tem mais valor:
+Futuro.
+E não qualquer futuro — o nosso.
+Feito de construção, como um bom engenheiro faz, com alicerces de respeito, amor e cuidado.
+
+E se um dia eu esquecer de te dizer qualquer coisa, lembra:
+Mesmo no silêncio, eu tô contigo.
+Mesmo na bagunça da vida, tu és meu abrigo.
+
+Tu és tudo.
+E eu não quero mudar isso por nada.`;
+
+  let current = 0;
+  const questionEl = document.getElementById("question");
+  const messageEl = document.getElementById("message");
+  const nextBtn = document.getElementById("nextBtn");
+  const finalEl = document.getElementById("finalMessage");
+  const restartBtn = document.getElementById("restartBtn");
+
+  function showQuestion(){
+    questionEl.textContent = questions[current];
+    messageEl.textContent = "";
+    nextBtn.style.display = "none";
+  }
+
+  function answer(resp){
+    messageEl.textContent = messages[resp][current];
+    nextBtn.style.display = "inline-block";
+  }
+
+  function nextQuestion(){
+    current++;
+    if(current < questions.length){
+      showQuestion();
+    } else {
+      showFinal();
+    }
+  }
+
+  function showFinal(){
+    questionEl.style.display = "none";
+    document.querySelector(".buttons").style.display = "none";
+    messageEl.style.display = "none";
+    nextBtn.style.display = "none";
+    finalEl.style.display = "block";
+    restartBtn.style.display = "inline-block";
+    typeText(finalText, finalEl, 20);
+  }
+
+  function restart(){
+    current = 0;
+    questionEl.style.display = "block";
+    document.querySelector(".buttons").style.display = "flex";
+    messageEl.style.display = "block";
+    restartBtn.style.display = "none";
+    finalEl.style.display = "none";
+    showQuestion();
+  }
+
+  function typeText(text, element, speed){
+    element.textContent = "";
+    let i=0;
+    function typing(){
+      if(i<text.length){
+        element.textContent += text.charAt(i);
+        i++;
+        setTimeout(typing, speed);
+      }
+    }
+    typing();
+  }
+
+  showQuestion();
+</script>
+</body>
+</html>
+
